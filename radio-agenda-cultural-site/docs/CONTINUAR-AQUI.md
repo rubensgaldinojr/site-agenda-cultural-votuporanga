@@ -2,7 +2,7 @@
 
 > Leia este arquivo primeiro, depois `radio-agenda-cultural-site/BACKLOG.md` (fases, itens, decisões) e
 > `radio-agenda-cultural-site/themes/rac-kadence-child/README.md` (o que cada parte do tema faz).
-> Atualizado em dezembro/2026, ao trocar de conta Claude.
+> Atualizado em dezembro/2026, ao trocar de conta Claude (já considerando o merge do PR #7).
 
 ## O projeto
 Site da **Rádio Agenda Cultural** (Votuporanga, SP), em WordPress: **tema filho do Kadence** (`radio-agenda-cultural-site/themes/rac-kadence-child`) com
@@ -13,14 +13,14 @@ CPT `livro`, posts, comentários, usuários). Plugins próprios que **não devem
 ## Onde estamos
 | Item | Situação |
 |---|---|
-| Fases 1, 2, 3A, 3B-1, 3B-2, 4 e 5A | ✅ testadas no site real e **mergeadas na `main`** (tema **0.7.2**, PRs #1 a #6) |
-| **Fase 5B (Contato)** | 🔨 código pronto e testado no simulador (tema **0.8.0**), **ainda NÃO mergeada**: está na branch `claude/amazing-davinci-glkobd`, aguardando o teste do Rubens no site real (principalmente a entrega do e-mail) |
-| Logos e favicon | ✅ gerados em `radio-agenda-cultural-site/docs/logos/` (LEIA-ME lá); também na branch acima, não mergeados; o Rubens sobe no WordPress por conta própria (Personalizar → Identidade do site) |
+| Fases 1, 2, 3A, 3B-1, 3B-2, 4, 5A e **5B (Contato)** | ✅ testadas e aprovadas no site real e **mergeadas na `main`** (tema **0.8.0**, PRs #1 a #7) |
+| Logos e favicon | ✅ em `radio-agenda-cultural-site/docs/logos/` (LEIA-ME lá); o Rubens sobe no WordPress por conta própria (Personalizar → Identidade do site) |
 | Fase 5C (revisão geral) | ⏳ acessibilidade, desempenho, 404, SEO (Rank Math), conferência final, domínio final |
 | E-mail do domínio (Hostinger) | ⏳ criar `contato@radioagendacultural.com.br`, DNS (MX/SPF/DKIM), SMTP no WordPress; o Rubens quer ajuda passo a passo; depois trocar o "E-mail de destino" da página Contato |
 
-**Importante:** a branch de trabalho tem **3 commits à frente da `main`** (logos, backlog e Contato 0.8.0). Uma sessão nova deve partir **dessa branch** (ou, se ela
-já tiver sido mergeada, da `main`), nunca da `main` antiga. Antes de qualquer coisa, rode `./radio-agenda-cultural-site/scripts/verificar-estado.sh`.
+**Ao começar uma sessão nova:** a `main` está no 0.8.0 e tem tudo. Crie/reinicie a branch de trabalho **a partir da `main`** (`git fetch origin && git checkout -B <branch> origin/main`)
+e rode `./radio-agenda-cultural-site/scripts/verificar-estado.sh`. (A branch `claude/amazing-davinci-glkobd`, da conta anterior, só tem histórico já mergeado; pode ser reaproveitada com
+`git push --force-with-lease`, mas não é obrigatório usá-la.)
 
 ## Como o Rubens trabalha (combinados)
 - Fala português. Comentários de código em português. Explicar o plano **antes** de codar e avisar o que é arriscado ou precisa de teste manual.
@@ -52,8 +52,6 @@ já tiver sido mergeada, da `main`), nunca da `main` antiga. Antes de qualquer c
 Antes de entregar qualquer mudança: rodar tudo (regressão completa) e só entregar com 0 falhas.
 
 ## Próximos passos sugeridos
-1. O Rubens sobe o **0.8.0**, testa o formulário de Contato no site real (e-mail chegou? caiu em spam? aparece em "Mensagens de contato"?) e responde.
-2. Corrigir o que aparecer; ele aprova; **indicar explicitamente a hora do merge** (PR com a 5B + logos); reiniciar a branch.
-3. Ajudar com o **e-mail do domínio na Hostinger** (B-63) e trocar o destino do formulário.
-4. **Fase 5C**: revisão geral (B-61) e a conversa sobre B-62 (busca, política de privacidade/LGPD, imagem de compartilhamento Open Graph).
-5. Pendências com ele: dados reais da Home e do Sobre (B-46), imagens reais dos topos (B-38), mockup da Literatura (B-03), "Permitir comentários" na Home (B-47).
+1. Ajudar com o **e-mail do domínio na Hostinger** (B-63) e trocar o "E-mail de destino" do formulário de Contato (e o "E-mail público", se for usar).
+2. **Fase 5C**: revisão geral (B-61) e a conversa sobre B-62 (busca, política de privacidade/LGPD, imagem de compartilhamento Open Graph).
+3. Pendências com ele: dados reais da Home e do Sobre (B-46), imagens reais dos topos (B-38), mockup da Literatura (B-03), "Permitir comentários" na Home (B-47).
